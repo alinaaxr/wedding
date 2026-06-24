@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Свадьба Олега & Алины — приглашение</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf5f0;
+      font-family: 'Montserrat', sans-serif;
+      color: #2d241f;
+      line-height: 1.6;
+    }
+
+    /* ===== ДОБАВЛЕНА ПРОЗРАЧНОСТЬ ===== */
+    section {
+      padding: 80px 0 90px;
+      border-bottom: 1px solid rgba(232, 221, 213, 0.4);
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(2px);
+      transition: all 0.3s ease;
+    }
+
+    section:nth-child(even) {
+      background: rgba(250, 245, 240, 0.5);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 44px;
+      font-weight: 400;
+      text-align: center;
+      color: #4a342b;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 300;
+      color: #6b554a;
+      max-width: 650px;
+      margin: 0 auto 40px;
+      opacity: 0.8;
+    }
+
+    /* ===== HERO С ПРОЗРАЧНОСТЬЮ ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(145deg, rgba(252, 246, 240, 0.85) 0%, rgba(243, 233, 224, 0.7) 100%);
+      padding: 40px 20px;
+      position: relative;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 30% 40%, rgba(255, 215, 200, 0.15) 0%, transparent 60%),
+                  radial-gradient(circle at 70% 60%, rgba(200, 180, 170, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '✦ ✦ ✦';
+      position: absolute;
+      bottom: 30px;
+      left: 0;
+      right: 0;
+      font-size: 24px;
+      letter-spacing: 20px;
+      color: rgba(212, 188, 170, 0.5);
+      opacity: 0.6;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .tag {
+      font-size: 16px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(162, 133, 116, 0.8);
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 82px;
+      font-weight: 400;
+      color: #3a2820;
+      line-height: 1.1;
+      margin: 6px 0;
+      opacity: 0.95;
+      text-shadow: 0 2px 20px rgba(180, 140, 120, 0.1);
+    }
+
+    .hero .names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 72px;
+      color: #5d4135;
+      margin: -6px 0 10px;
+      opacity: 0.95;
+      text-shadow: 0 2px 30px rgba(180, 140, 120, 0.08);
+    }
+
+    .hero .ampersand {
+      font-size: 56px;
+      color: rgba(179, 146, 126, 0.7);
+      margin: 0 12px;
+    }
+
+    .hero .date-badge {
+      display: inline-block;
+      background: rgba(255, 252, 249, 0.7);
+      backdrop-filter: blur(4px);
+      padding: 14px 40px;
+      border-radius: 60px;
+      border: 1px solid rgba(223, 206, 194, 0.5);
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: 300;
+      color: #3f2e26;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero .date-badge strong {
+      font-weight: 600;
+      color: #6b4f3f;
+    }
+
+    /* ===== ИСТОРИЯ ===== */
+    .story-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .story-text {
+      flex: 1 1 300px;
+      font-size: 17px;
+      font-weight: 300;
+      color: #3f322a;
+      line-height: 1.9;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 30px 35px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(223, 206, 194, 0.2);
+    }
+
+    .story-text .highlight {
+      font-weight: 400;
+      color: #6b4f3f;
+    }
+
+    .story-image {
+      flex: 1 1 280px;
+      background: rgba(230, 216, 206, 0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      color: #b3927e;
+      padding: 30px;
+      text-align: center;
+      border: 1px solid rgba(223, 206, 194, 0.3);
+    }
+
+    /* ===== ПРОГРАММА ===== */
+    .program-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .program-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      background: rgba(252, 248, 244, 0.6);
+      backdrop-filter: blur(4px);
+      padding: 18px 24px;
+      border-radius: 60px;
+      border: 1px solid rgba(232, 221, 213, 0.4);
+      gap: 12px 20px;
+      transition: all 0.3s ease;
+    }
+
+    .program-item:hover {
+      background: rgba(252, 248, 244, 0.8);
+      transform: translateX(6px);
+      border-color: rgba(200, 180, 170, 0.5);
+    }
+
+    .program-item .time {
+      font-weight: 600;
+      color: #5d4135;
+      min-width: 80px;
+      font-size: 16px;
+    }
+
+    .program-item .event {
+      font-weight: 400;
+      color: #2d241f;
+      flex: 1;
+    }
+
+    .program-item .note {
+      font-weight: 300;
+      color: #a28574;
+      font-size: 14px;
+    }
+
+    /* ===== ГАЛЕРЕЯ ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .gallery-item {
+      background: rgba(232, 221, 213, 0.4);
+      backdrop-filter: blur(4px);
+      border-radius: 30px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      color: #b3927e;
+      border: 1px solid rgba(220, 207, 196, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.03) rotate(-2deg);
+      background: rgba(237, 225, 215, 0.6);
+      border-color: rgba(200, 180, 170, 0.5);
+    }
+
+    /* ===== ФОРМА ===== */
+    .form-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+      background: rgba(252, 248, 244, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 40px 32px;
+      border-radius: 48px;
+      border: 1px solid rgba(232, 221, 213, 0.4);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 400;
+      color: #5d4135;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 40px;
+      border: 1px solid rgba(223, 206, 194, 0.4);
+      background: rgba(255, 252, 249, 0.6);
+      backdrop-filter: blur(4px);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 15px;
+      color: #2d241f;
+      transition: 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: rgba(179, 146, 126, 0.6);
+      background: rgba(255, 252, 249, 0.8);
+      box-shadow: 0 0 0 4px rgba(179, 146, 126, 0.08);
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+      border-radius: 24px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .form-row .form-group {
+      flex: 1 1 200px;
+    }
+
+    .btn {
+      background: #4a342b;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 60px;
+      color: white;
+      font-size: 18px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: 0.3s ease;
+      width: 100%;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 1px;
+      border: 1px solid #4a342b;
+    }
+
+    .btn:hover {
+      background: #3a2820;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(74, 52, 43, 0.15);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 18px;
+      background: rgba(226, 240, 230, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+      color: #2b5c3f;
+      font-weight: 400;
+      margin-top: 16px;
+      border: 1px solid rgba(189, 217, 199, 0.5);
+    }
+
+    .form-success.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .error-message {
+      display: none;
+      text-align: center;
+      padding: 18px;
+      background: rgba(253, 232, 232, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 60px;
+      color: #8b3a3a;
+      font-weight: 400;
+      margin-top: 16px;
+      border: 1px solid rgba(245, 194, 194, 0.5);
+    }
+
+    .error-message.show {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== ФУТЕР ===== */
+    .footer {
+      background: rgba(243, 233, 224, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 40px 0 30px;
+      text-align: center;
+      color: #6b554a;
+      font-weight: 300;
+      font-size: 15px;
+      border-top: 1px solid rgba(232, 221, 213, 0.3);
+    }
+
+    .footer .heart {
+      color: #b37b64;
+      margin: 0 4px;
+    }
+
+    .footer .names-small {
+      font-family: 'Great Vibes', cursive;
+      font-size: 26px;
+      color: #4a342b;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 650px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+      .hero .names {
+        font-size: 44px;
+      }
+      .hero .ampersand {
+        font-size: 34px;
+      }
+      .section-title {
+        font-size: 34px;
+      }
+      .program-item {
+        border-radius: 30px;
+        padding: 14px 18px;
+      }
+      .form-wrapper {
+        padding: 28px 18px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .story-text {
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+      .hero .names {
+        font-size: 32px;
+      }
+      .hero .ampersand {
+        font-size: 24px;
+        margin: 0 6px;
+      }
+      .hero .date-badge {
+        font-size: 16px;
+        padding: 12px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="tag">— Приглашение —</div>
+      <h1>Свадьба</h1>
+      <div class="names">
+        Олег <span class="ampersand">&</span> Алина
+      </div>
+      <div class="date-badge">
+        <strong>📅 24 июня 2026</strong> &nbsp;·&nbsp; 15:00
+      </div>
+      <p style="margin-top: 28px; font-size: 18px; font-weight: 300; color: #5d4135; max-width: 500px; margin-left: auto; margin-right: auto; opacity: 0.85;">
+        Мы будем рады разделить этот день с вами
+      </p>
+    </div>
+  </section>
+
+  <!-- О НАС -->
+  <section>
+    <div class="container">
+      <div class="section-title">Наша история</div>
+      <div class="section-sub">Немного о том, как мы встретились и почему этот день для нас так важен</div>
+      <div class="story-grid">
+        <div class="story-text">
+          <p>
+            <span class="highlight">Мы познакомились</span> в самом неожиданном месте — на утреннем кофе в маленькой кофейне.
+            Разговоры затянулись до вечера, а потом мы поняли, что не хотим расставаться.
+          </p>
+          <p style="margin-top: 16px;">
+            С тех пор прошло <span class="highlight">5 лет</span>, наполненных путешествиями, смехом,
+            поддержкой и любовью. И теперь мы хотим, чтобы этот день стал началом нашей новой главы.
+          </p>
+          <p style="margin-top: 16px; font-style: italic; color: #6b554a; opacity: 0.85;">
+            «Самое важное — быть рядом, и мы приглашаем вас стать частью этого мгновения».
+          </p>
+        </div>
+        <div class="story-image">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <span>💞</span>
+            <span style="font-size: 18px; color: #6b554a; font-weight: 300;">24.06.2026</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОГРАММА -->
+  <section style="background: rgba(250, 245, 240, 0.3);">
+    <div class="container">
+      <div class="section-title">Программа дня</div>
+      <div class="section-sub">Как мы проведём этот день вместе</div>
+      <div class="program-list">
+        <div class="program-item">
+          <span class="time">14:30</span>
+          <span class="event">Сбор гостей</span>
+          <span class="note">Встреча, шампанское</span>
+        </div>
+        <div class="program-item">
+          <span class="time">15:00</span>
+          <span class="event">Церемония бракосочетания</span>
+          <span class="note">Главное событие</span>
+        </div>
+        <div class="program-item">
+          <span class="time">16:30</span>
+          <span class="event">Фотопрогулка и фуршет</span>
+          <span class="note">Свежий воздух, закуски</span>
+        </div>
+        <div class="program-item">
+          <span class="time">18:30</span>
+          <span class="event">Свадебный ужин</span>
+          <span class="note">Ресторан «Усадьба»</span>
+        </div>
+        <div class="program-item">
+          <span class="time">21:00</span>
+          <span class="event">Танцы и вечерняя программа</span>
+          <span class="note">Сюрпризы, музыка</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ГАЛЕРЕЯ -->
+  <section>
+    <div class="container">
+      <div class="section-title">Фотографии</div>
+      <div class="section-sub">Мгновения, которые мы любим</div>
+      <div class="gallery-grid">
+        <div class="gallery-item">🌿</div>
+        <div class="gallery-item">💐</div>
+        <div class="gallery-item">🍂</div>
+        <div class="gallery-item">✨</div>
+        <div class="gallery-item">🌅</div>
+        <div class="gallery-item">🥂</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP + ФОРМА -->
+  <section style="background: rgba(252, 248, 244, 0.3);">
+    <div class="container">
+      <div class="section-title">Подтвердите присутствие</div>
+      <div class="section-sub">
+        Пожалуйста, заполните форму, чтобы мы знали, что вы будете с нами. 
+        Это очень поможет в организации.
+      </div>
+
+      <div class="form-wrapper">
+        <form id="rsvpForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Ваше имя *</label>
+              <input type="text" id="name" placeholder="Например, Екатерина" required />
+            </div>
+            <div class="form-group">
+              <label for="guests">Количество гостей</label>
+              <input type="number" id="guests" placeholder="1" min="1" max="10" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email или телефон *</label>
+            <input type="text" id="email" placeholder="example@mail.ru или +7 999 123-45-67" required />
+          </div>
+
+          <div class="form-group">
+            <label for="attending">Вы сможете прийти?</label>
+            <select id="attending">
+              <option value="yes">Да, с радостью!</option>
+              <option value="no">К сожалению, нет</option>
+              <option value="maybe">Пока не уверен(а)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Ваше пожелание или комментарий</label>
+            <textarea id="message" placeholder="Напишите что-нибудь тёплое... или укажите особые пожелания"></textarea>
+          </div>
+
+          <button type="submit" class="btn">✉️ Отправить ответ</button>
+          <div id="formSuccess" class="form-success">
+            ✅ Спасибо! Мы получили ваш ответ и очень рады!
+          </div>
+          <div id="formError" class="error-message">
+            ❌ Ошибка отправки. Проверьте консоль браузера (F12) для деталей.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <span class="heart">♥</span> С нетерпением ждём встречи с вами <span class="heart">♥</span>
+      </p>
+      <span class="names-small">Олег & Алина</span>
+      <p style="margin-top: 10px; font-size: 13px; color: #a28574;">
+        24 июня 2026 · Усадьба «Лесная сказка»
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const form = document.getElementById('rsvpForm');
+      const successMsg = document.getElementById('formSuccess');
+      const errorMsg = document.getElementById('formError');
+
+      // ✅ ВАШИ ДАННЫЕ ОТ БОТА
+      const BOT_TOKEN = '8349461725:AAESx9ofeBHNpClWBmXUXWoADpSY7KCdW2E';
+      const CHAT_ID = '1388563950';
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        successMsg.classList.remove('show');
+        errorMsg.classList.remove('show');
+
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const guests = document.getElementById('guests').value || 1;
+        const attending = document.getElementById('attending').value;
+        const message = document.getElementById('message').value.trim();
+
+        if (!name || !email) {
+          alert('Пожалуйста, заполните имя и контактные данные.');
+          return;
+        }
+
+        const statusMap = {
+          'yes': '✅ Да, с радостью!',
+          'no': '❌ К сожалению, нет',
+          'maybe': '🤔 Пока не уверен(а)'
+        };
+
+        const text = `📩 НОВЫЙ ОТВЕТ НА ПРИГЛАШЕНИЕ
+  ─────────────────────
+  👤 Имя: ${name}
+  📧 Контакт: ${email}
+  👥 Гостей: ${guests}
+  📋 Статус: ${statusMap[attending] || attending}
+  💬 Пожелание: ${message || '—'}`;
+
+        console.log('📨 Отправка в Telegram...');
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: text,
+            parse_mode: 'HTML'
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.ok) {
+            successMsg.classList.add('show');
+            form.reset();
+            setTimeout(() => {
+              successMsg.classList.remove('show');
+            }, 8000);
+          } else {
+            errorMsg.textContent = `❌ Ошибка: ${data.description || 'Неизвестная ошибка'}`;
+            errorMsg.classList.add('show');
+            console.error('Telegram API ошибка:', data);
+          }
+        })
+        .catch(error => {
+          errorMsg.textContent = '❌ Ошибка соединения. Проверьте интернет и консоль.';
+          errorMsg.classList.add('show');
+          console.error('Ошибка сети:', error);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
